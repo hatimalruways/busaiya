@@ -68,7 +68,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}.bd{stroke-dasharray:1;stro
 <div id="gb" role="dialog" aria-live="polite"><b></b><p></p><button>فهمت</button></div>
 <div id="fm" role="dialog" aria-label="تسجيل البيانات"><form novalidate><h2>سجّل ليصلك خبر صدور الكتاب</h2>
 <label>الاسم<input id="fn" autocomplete="name" maxlength="80"></label><label>رقم الجوال<input id="fp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="05xxxxxxxx"></label><label><span>البريد الإلكتروني <small>(اختياري)</small></span><input id="fe" type="email" autocomplete="email" dir="ltr" maxlength="120"></label>
-<label class="ck"><input id="fc" type="checkbox"><span>أوافق على أن تحفظ دار أهوى للنشر بياناتي ومدة مشاهدتي للعرض، وأن تتواصل معي بخصوص الكتاب وإصداراتها. ويمكنني طلب حذف بياناتي في أي وقت.</span></label>
+<label class="ck"><input id="fc" type="checkbox"><span>أوافق على أن تحفظ دار أهوى للنشر بياناتي وزياراتي للعرض ومدتها، وأن تتواصل معي بخصوص الكتاب وإصداراتها. ويمكنني طلب حذف بياناتي في أي وقت.</span></label>
 <div id="er" role="alert"></div><div class="b"><button type="submit">تسجيل</button><button type="button" class="x">رجوع</button></div></form><div id="ok"><h2>تم التسجيل</h2><p>شكراً لك. ستتواصل معك دار أهوى للنشر عند صدور الكتاب.</p><div class="b"><button type="button" class="x">رجوع إلى العرض</button></div></div></div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyS_sEuX8MG7mXCUzaD2weSg4JiEeG8ZE5ukyiUgltnRY7ss0kv2RiCPb8Fflhqbgg/exec";
@@ -110,9 +110,9 @@ const DAYS=73,EV=[[0,'5 سبتمبر: الملك يكتب الاحتجاج من 
 function day(d){if(!$('#p1')||(d==ld&&$('#p1').dataset.k))return;ld=d;$('#p1').dataset.k=1;$('#day span').textContent=d;$('#dtx').textContent=EV.filter(e=>e[0]<=d).pop()[1];$('#dtx').style.color=d>=61&&d<73?R:'';LEG.forEach(([i,a,b])=>{const k=Math.min(1,Math.max(0,(d-a)/(b-a)));$('#'+i).style.strokeDashoffset=1-k;$('#'+i).setAttribute('opacity',k?1:0);$('#'+i+'h').setAttribute('opacity',k>=1?1:0)});$('#hit').setAttribute('opacity',d>=61?1:0)}
 /* ---- العرض ---- */
 /* ---- قياس المدة والتسجيل ---- */
-const sid='v'+[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');let started=0,sec=0,far_=0,vote=null,reg=false,busy=false;
+const sid='v'+[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');let dev=sid;try{dev=localStorage.getItem('busaiya_dev')||sid;localStorage.setItem('busaiya_dev',dev)}catch{}let started=0,sec=0,far_=0,vote=null,reg=false,busy=false;
 setInterval(()=>{if(started&&!document.hidden&&((T[c]&&c<LAST&&!paused&&!gloss)||performance.now()-touch<60000))sec++},1000);
-const data=x=>JSON.stringify({id:sid,src:'mobile',type:'visit',sec,screen:far_,choice:vote,...x});
+const data=x=>JSON.stringify({id:sid,dev,src:'mobile',type:'visit',sec,screen:far_,choice:vote,...x});
 function send(){if(API&&started&&!busy)try{if(!navigator.sendBeacon(API,data()))throw 0}catch{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:data()}).catch(()=>{})}}
 document.addEventListener('visibilitychange',()=>document.hidden&&send());addEventListener('pagehide',send);
 const form=o=>{$('#fm').classList.toggle('on',!!o);if(!o&&reg)go(LAST)};
